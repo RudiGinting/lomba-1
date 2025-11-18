@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank Obat - SehatKu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+    <style>
+      :root {
+        --primary-color: #4a90e2;
+        --secondary-color: #7ed321;
+        --bg-light: #f8f9fa;
+        --text-primary: #212529;
+        --text-secondary: #6c757d;
+        --white: #ffffff;
+        --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+        --shadow-medium: 0 15px 35px rgba(0, 0, 0, 0.1);
+      }
+
+      body { font-family: "Poppins", sans-serif; color: var(--text-primary); background-color: var(--bg-light); }
+      h1, h2, h3, h4 { font-family: "Playfair Display", serif; font-weight: 700; }
+
+      /* Navbar */
+      .navbar { padding: 1.2rem 0; background-color: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+      .navbar-brand { font-family: "Playfair Display", serif; font-size: 1.8rem; font-weight: 700; color: var(--primary-color) !important; }
+      .nav-link { font-weight: 500; margin: 0 0.6rem; color: var(--text-primary) !important; }
+      .nav-link.active { color: var(--primary-color) !important; }
+
+      /* === HEADER BIRU MUDA (UPDATED) === */
+      .page-header {
+        padding: 150px 0 80px;
+        /* Gradasi Biru Muda Soft */
+        background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+        text-align: center;
+        border-bottom-left-radius: 50px;
+        border-bottom-right-radius: 50px;
+        box-shadow: 0 10px 30px -10px rgba(74, 144, 226, 0.1);
+        margin-bottom: 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      /* Warna Teks Header (Gelap agar terbaca di background muda) */
+      .page-header h1 { 
+          color: #2c3e50; 
+          margin-bottom: 1rem; 
+          font-size: 3rem;
+      }
+      .page-header p { 
+          color: #5a6a7e; 
+          font-size: 1.15rem;
+      }
+
+      /* Stats Cards (Floating) */
+      .stats-section { margin-top: -60px; position: relative; z-index: 10; margin-bottom: 3rem; }
+      .stats-card {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: var(--shadow-soft);
+        transition: transform 0.3s;
+        border: none;
+        height: 100%;
+      }
+      .stats-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-medium); }
+      .stats-number { font-size: 2.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; }
+      .stats-label { color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+      /* Search Section */
+      .search-container { background: var(--white); border-radius: 20px; padding: 2rem; box-shadow: var(--shadow-soft); }
+      .form-control, .form-select { border-radius: 12px; padding: 0.8rem 1rem; border: 1px solid #e9ecef; }
+      .form-control:focus, .form-select:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1); }
+      .input-group-text { background: var(--primary-color); color: white; border: none; border-radius: 12px 0 0 12px; }
+
+      /* Medicine Cards */
+      .medicine-card {
+        background: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+        transition: all 0.3s;
+        border: none;
+        height: 100%;
+        display: flex; flex-direction: column;
+      }
+      .medicine-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-medium); }
+      
+      .medicine-header {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-bottom: 1px solid #eee;
+      }
+      .medicine-title { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+      .medicine-generic { font-size: 0.9rem; color: var(--text-secondary); font-style: italic; }
+      .medicine-icon { width: 45px; height: 45px; background: rgba(74, 144, 226, 0.1); color: var(--primary-color); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-right: 1rem; }
+      
+      .medicine-type {
+        background: var(--primary-color); color: white;
+        padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+      }
+
+      .medicine-content { padding: 1.5rem; flex-grow: 1; }
+      .medicine-info { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+      .section-title { font-size: 0.85rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+      .info-list { list-style: none; padding: 0; font-size: 0.9rem; color: var(--text-secondary); }
+      .info-list li::before { content: "•"; color: var(--primary-color); margin-right: 5px; font-weight: bold; }
+
+      /* Buttons & Pagination */
+      .btn-primary { background: var(--primary-color); border: none; border-radius: 50px; padding: 0.6rem 1.5rem; box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3); }
+      .btn-primary:hover { background: #3a7bc8; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4); }
+      
+      .page-link { border-radius: 10px; margin: 0 3px; border: none; color: var(--text-primary); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+      .page-link:hover { background: #e9ecef; color: var(--primary-color); }
+      .page-item.active .page-link { background: var(--primary-color); color: white; }
+
+      /* Footer */
+      footer { background-color: #343a40; color: white; padding: 4rem 0 2rem; margin-top: 5rem; }
+      .footer-logo { font-family: "Playfair Display", serif; font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+      .footer-links { list-style: none; padding: 0; }
+      .footer-links li { margin-bottom: 0.5rem; }
+      .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; transition: 0.3s; }
+      .footer-links a:hover { color: white; }
+      .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; margin-top: 3rem; text-align: center; color: rgba(255,255,255,0.5); }
+
+      /* Animations */
+      .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+      .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-heartbeat me-2"></i>SehatKu</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="berita.html">Berita</a></li>
+            <li class="nav-item"><a class="nav-link" href="edukasi.html">Edukasi</a></li>
+            <li class="nav-item"><a class="nav-link" href="gangguan.html">Bank Penyakit</a></li>
+            <li class="nav-item"><a class="nav-link active" href="bankobat.html">Bank Obat</a></li>
+            <li class="nav-item"><a class="nav-link" href="tespsikologi.html">Tes Psikologi</a></li>
+            <li class="nav-item"><a class="nav-link" href="calculator.html">Kalkulator</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page-header">
+      <div class="container">
+        <h1 class="display-4 mb-3">Database Obat</h1>
+        <p class="lead">Akses lengkap informasi obat dengan referensi medis terpercaya.</p>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-3"><div class="stats-card fade-in"><div class="stats-number" id="totalMedicines">500</div><div class="stats-label">Total Obat</div></div></div>
+          <div class="col-md-3"><div class="stats-card fade-in"><div class="stats-number" id="prescriptionMeds">325</div><div class="stats-label">Obat Resep</div></div></div>
+          <div class="col-md-3"><div class="stats-card fade-in"><div class="stats-number" id="otcMeds">125</div><div class="stats-label">Obat Bebas</div></div></div>
+          <div class="col-md-3"><div class="stats-card fade-in"><div class="stats-number" id="categoriesCount">25</div><div class="stats-label">Kategori</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <div class="container">
+        <div class="search-container fade-in">
+          <div class="row g-4 align-items-end">
+            <div class="col-lg-5">
+              <label class="form-label fw-bold">Cari Obat</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input type="text" id="searchMedicine" placeholder="Nama obat atau kandungan..." class="form-control"/>
+              </div>
+            </div>
+            <div class="col-lg-3">
+              <label class="form-label fw-bold">Kategori</label>
+              <select id="categoryMedicine" class="form-select">
+                <option value="all">Semua Kategori</option>
+                <option value="analgesik">Analgesik</option>
+                <option value="antibiotik">Antibiotik</option>
+                <option value="vitamin">Vitamin & Suplemen</option>
+                </select>
+            </div>
+            <div class="col-lg-2">
+              <label class="form-label fw-bold">Jenis</label>
+              <select id="typeFilter" class="form-select">
+                <option value="all">Semua Jenis</option>
+                <option value="resep">Resep</option>
+                <option value="bebas">Bebas</option>
+              </select>
+            </div>
+            <div class="col-lg-2">
+              <button id="resetFilters" class="btn btn-outline-secondary w-100" style="border-radius: 12px;">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="medicine-grid-section py-5">
+      <div class="container">
+        <div class="row g-4" id="medicineContainer">
+          </div>
+        <div id="noResults" class="text-center py-5 d-none">
+          <i class="fas fa-search fa-3x text-muted mb-3"></i>
+          <h4 class="text-muted">Tidak ada obat ditemukan</h4>
+        </div>
+        
+        <div class="pagination-container d-flex justify-content-center mt-5">
+          <nav><ul class="pagination" id="pagination"></ul></nav>
+        </div>
+        <div class="text-center mt-2 text-muted small" id="paginationInfo"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <div class="footer-logo">SehatKu</div>
+            <p class="text-white-50">Platform kesehatan terpadu untuk masyarakat Indonesia.</p>
+          </div>
+          <div class="col-lg-4 mb-4">
+             <h5 class="mb-3">Link Cepat</h5>
+             <ul class="footer-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="bankobat.html">Bank Obat</a></li>
+             </ul>
+          </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 SehatKu. All rights reserved.</p></div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Fungsi untuk menghasilkan nama obat yang realistis seperti di bank penyakit
+      function generateRealisticMedicines() {
+        const medicines = [];
+
+        // Komponen nama obat yang realistis
+        const prefixes = [
+          "Asam", "Beta", "Dex", "Hydro", "Methyl", "Para", "Chloro", "Fluoro", 
+          "Iso", "Methoxy", "Nitro", "Oxo", "Phenyl", "Sulfa", "Tetra", "Tri", 
+          "Ultra", "Vita", "Xylo", "Zinc"
+        ];
+
+        const middleParts = [
+          "cetamol", "profen", "cillin", "mycin", "cycline", "zole", "dipine", 
+          "formin", "prazole", "butamol", "vastatin", "zepam", "oxetine", 
+          "idone", "farin", "semide", "thyroxine", "tirizine", "conazole", 
+          "pril", "sartan", "gliflozin", "glutide", "lukast", "triptan", 
+          "tidine", "setron", "dronate", "calciferol", "caine", "pramine"
+        ];
+
+        const suffixes = [
+          "Tablet", "Kapsul", "Sirup", "Injeksi", "Krim", "Salep", "Drop", 
+          "Spray", "Suppositoria", "Patch", "Gel", "Lotion", "Inhaler", 
+          "Granul", "Suspensi"
+        ];
+
+        const categories = [
+          "analgesik", "antibiotik", "antivirus", "antiinflamasi", "vitamin",
+          "antihipertensi", "antidiabetes", "gastrointestinal", "pernafasan", 
+          "jantung", "saraf", "antidepresan", "antipsikotik", "antikoagulan", 
+          "diuretik", "hormon", "antialergi", "antijamur", "antiasma", 
+          "antiemetik", "laksatif", "muskuloskeletal", "dermatologis", "mata", 
+          "telinga"
+        ];
+
+        const types = ["resep", "bebas", "terbatas"];
+
+        // Template untuk indikasi berdasarkan kategori
+        const indicationTemplates = {
+          analgesik: ["Nyeri ringan hingga sedang", "Demam", "Sakit kepala", "Nyeri otot"],
+          antibiotik: ["Infeksi bakteri", "Sepsis", "Infeksi saluran nafas", "Infeksi kulit"],
+          antivirus: ["Infeksi virus", "Herpes", "Influenza", "Hepatitis viral"],
+          antiinflamasi: ["Peradangan", "Artritis", "Autoimun", "Inflamasi akut"],
+          vitamin: ["Defisiensi vitamin", "Suplementasi", "Imunitas", "Antioksidan"],
+          antihipertensi: ["Hipertensi", "Gagal jantung", "Proteksi ginjal", "Pencegahan stroke"],
+          antidiabetes: ["Diabetes melitus", "Hiperglikemia", "Sindrom metabolik", "Resistensi insulin"],
+          gastrointestinal: ["GERD", "Ulkus peptikum", "Dispepsia", "Gastritis"],
+          pernafasan: ["Asma", "Bronkitis", "PPOK", "Rinitis alergi"],
+          jantung: ["Hiperkolesterolemia", "Aritmia", "Gagal jantung", "Pencegahan infark"],
+          saraf: ["Ansietas", "Depresi", "Epilepsi", "Migrain"],
+          antidepresan: ["Depresi mayor", "Gangguan kecemasan", "OCD", "Gangguan panik"],
+          antipsikotik: ["Skizofrenia", "Gangguan bipolar", "Psikosis", "Agitasi"],
+          antikoagulan: ["Trombosis", "Emboli", "Fibrilasi atrium", "Pencegahan stroke"],
+          diuretik: ["Edema", "Hipertensi", "Gagal jantung", "Sindrom nefrotik"],
+          hormon: ["Hipotiroidisme", "Diabetes insipidus", "Kontrasepsi", "Terapi pengganti"],
+          antialergi: ["Rinitis alergi", "Urtikaria", "Konjungtivitis alergi", "Dermatitis"],
+          antijamur: ["Kandidiasis", "Dermatofitosis", "Pitiriasis versikolor", "Onychomycosis"],
+          antiasma: ["Asma bronkial", "Bronkospasme", "PPOK", "Rinitis"],
+          antiemetik: ["Mual", "Muntah", "Vertigo", "Kemoterapi-induced"],
+          laksatif: ["Konstipasi", "Bowel prep", "Iritasi usus", "Post-operatif"],
+          muskuloskeletal: ["Nyeri otot", "Artritis", "Spondilitis", "Osteoporosis"],
+          dermatologis: ["Dermatitis", "Psoriasis", "Infeksi kulit", "Jerawat"],
+          mata: ["Konjungtivitis", "Glaukoma", "Uveitis", "Dry eye"],
+          telinga: ["Otitis", "Vertigo", "Tinnitus", "Infeksi telinga"]
+        };
+
+        // Template untuk efek samping
+        const sideEffectTemplates = [
+          ["Mual", "Sakit kepala", "Pusing"],
+          ["Diare", "Konstipasi", "Nyeri perut"],
+          ["Ruam kulit", "Gatal", "Urtikaria"],
+          ["Mengantuk", "Insomnia", "Kelelahan"],
+          ["Palpitasi", "Hipotensi", "Hipertensi"],
+          ["Edema", "Retensi cairan", "Dehidrasi"],
+        ];
+
+        // Template untuk mekanisme kerja
+        const mechanismTemplates = {
+          analgesik: "Menghambat sintesis prostaglandin dan modulasi nyeri",
+          antibiotik: "Menghambat sintesis dinding sel atau protein bakteri",
+          antivirus: "Menghambat replikasi virus dengan berbagai mekanisme",
+          antiinflamasi: "Menghambat jalur inflamasi dan sitokin pro-inflamasi",
+          vitamin: "Berperan sebagai koenzim dan antioksidan dalam metabolisme",
+          antihipertensi: "Memodulasi sistem renin-angiotensin-aldosteron",
+          antidiabetes: "Meningkatkan sensitivitas insulin atau sekresi insulin",
+          gastrointestinal: "Menghambat sekresi asam atau meningkatkan motilitas",
+          pernafasan: "Melebarkan bronkus atau mengurangi inflamasi saluran nafas",
+          jantung: "Menurunkan kolesterol atau mengatur irama jantung",
+          saraf: "Memodulasi neurotransmiter di sistem saraf pusat",
+          antidepresan: "Menghambat reuptake neurotransmiter monoamin",
+          antipsikotik: "Memblokir reseptor dopamin dan serotonin",
+          antikoagulan: "Menghambat faktor koagulasi atau agregasi platelet",
+          diuretik: "Meningkatkan ekskresi air dan elektrolit melalui ginjal",
+          hormon: "Menggantikan atau menekan hormon endogen",
+          antialergi: "Memblokir reseptor histamin atau stabilisasi sel mast",
+          antijamur: "Menghambat sintesis membran sel jamur",
+          antiasma: "Melebarkan bronkus dan mengurangi inflamasi",
+          antiemetik: "Memblokir reseptor serotonin atau dopamin",
+          laksatif: "Meningkatkan motilitas usus atau menarik air ke lumen",
+          muskuloskeletal: "Mengurangi inflamasi atau relaksasi otot",
+          dermatologis: "Antiinflamasi, antibakteri, atau regulasi keratinosit",
+          mata: "Mengurangi tekanan intraokular atau antiinflamasi",
+          telinga: "Antiinflamasi atau modulasi sistem vestibular",
+        };
+
+        // Generate 500 obat dengan nama yang realistis
+        for (let i = 1; i <= 500; i++) {
+          const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+          const middle = middleParts[Math.floor(Math.random() * middleParts.length)];
+          const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+
+          // Buat nama obat yang unik
+          const name = `${prefix}${middle}`;
+          const genericName = `Generik ${name}`;
+          const category = categories[Math.floor(Math.random() * categories.length)];
+          const type = types[Math.floor(Math.random() * types.length)];
+
+          // Pilih kelas berdasarkan kategori
+          const classes = {
+            analgesik: ["NSAID", "Analgesik opioid", "Analgesik non-opioid"],
+            antibiotik: ["Penisilin", "Sefalosporin", "Makrolida", "Fluoroquinolone"],
+            antivirus: ["Nukleosida", "Inhibitor protease", "Inhibitor neuraminidase"],
+            antiinflamasi: ["Kortikosteroid", "NSAID", "DMARD"],
+            vitamin: ["Vitamin", "Mineral", "Suplemen"],
+            antihipertensi: ["ACE inhibitor", "ARB", "Beta blocker", "Calcium channel blocker"],
+            antidiabetes: ["Biguanide", "Sulfonilurea", "DPP-4 inhibitor", "GLP-1 agonist"],
+            gastrointestinal: ["PPI", "H2 blocker", "Antasida", "Prokinetik"],
+            pernafasan: ["Bronkodilator", "Kortikosteroid inhalasi", "Antihistamin"],
+            jantung: ["Statin", "Antiaritmia", "Antikoagulan", "Antiagregasi"],
+            saraf: ["Antidepresan", "Antipsikotik", "Antikonvulsan", "Benzodiazepine"],
+            antidepresan: ["SSRI", "SNRI", "Trisiklik", "MAOI"],
+            antipsikotik: ["Antipsikotik atipikal", "Antipsikotik tipikal"],
+            antikoagulan: ["Antikoagulan oral", "Antikoagulan parenteral"],
+            diuretik: ["Diuretik loop", "Diuretik tiazid", "Diuretik hemat kalium"],
+            hormon: ["Hormon tiroid", "Hormon steroid", "Hormon seks"],
+            antialergi: ["Antihistamin", "Kortikosteroid", "Stabilisator sel mast"],
+            antijamur: ["Azol", "Alilamin", "Polien"],
+            antiasma: ["Bronkodilator", "Kortikosteroid", "Antileukotrien"],
+            antiemetik: ["Antagonis 5-HT3", "Antagonis dopamin", "Antihistamin"],
+            laksatif: ["Osmotik", "Pembentuk massa", "Stimulan"],
+            muskuloskeletal: ["Relaksan otot", "Antiinflamasi", "Analgesik"],
+            dermatologis: ["Kortikosteroid topikal", "Antibiotik topikal", "Antijamur topikal"],
+            mata: ["Antibiotik", "Antiinflamasi", "Antiglaukoma"],
+            telinga: ["Antibiotik", "Antiinflamasi", "Serumenolitik"],
+          };
+
+          const medClass = classes[category][Math.floor(Math.random() * classes[category].length)];
+
+          // Generate indikasi berdasarkan kategori
+          const indications = indicationTemplates[category];
+          const selectedIndications = [];
+          const numIndications = Math.min(4, Math.floor(Math.random() * 3) + 2);
+          for (let j = 0; j < numIndications; j++) {
+            const randomIndex = Math.floor(Math.random() * indications.length);
+            if (!selectedIndications.includes(indications[randomIndex])) {
+              selectedIndications.push(indications[randomIndex]);
+            }
+          }
+
+          // Generate efek samping
+          const sideEffectTemplate = sideEffectTemplates[Math.floor(Math.random() * sideEffectTemplates.length)];
+          const sideEffects = [...sideEffectTemplate];
+
+          // Data tambahan yang realistis
+          const forms = `${suffix} ${Math.floor(Math.random() * 500) + 50}mg`;
+          const pregnancyCategories = ["A", "B", "C", "D", "X"];
+          const breastfeedingOptions = ["Aman", "Hati-hati", "Kontraindikasi"];
+
+          medicines.push({
+            id: i,
+            name: name,
+            genericName: genericName,
+            category: category,
+            type: type,
+            class: medClass,
+            forms: forms,
+            indications: selectedIndications,
+            dosage: {
+              adult: `${Math.floor(Math.random() * 500) + 50}mg setiap ${Math.floor(Math.random() * 8) + 4} jam`,
+              child: `${Math.floor(Math.random() * 10) + 5}mg/kg setiap ${Math.floor(Math.random() * 8) + 4} jam`,
+              elderly: "Dosis disesuaikan dengan fungsi ginjal dan hati",
+            },
+            sideEffects: sideEffects,
+            contraindications: ["Hipersensitif", "Gangguan hati berat", "Gangguan ginjal berat"],
+            interactions: ["Antikoagulan", "Antikonvulsan", "Antidepresan"],
+            pregnancy: `Kategori ${pregnancyCategories[Math.floor(Math.random() * pregnancyCategories.length)]}`,
+            breastfeeding: breastfeedingOptions[Math.floor(Math.random() * breastfeedingOptions.length)],
+            mechanism: mechanismTemplates[category],
+          });
+        }
+
+        return medicines;
+      }
+
+      // Data 500 obat dengan nama realistis
+      const allMedicines = generateRealisticMedicines();
+
+      // Konfigurasi pagination
+      const ITEMS_PER_PAGE = 9;
+      let currentPage = 1;
+      let currentMedicines = allMedicines;
+
+      // Fungsi untuk menampilkan obat dengan pagination
+      function displayMedicines(medicinesToShow = allMedicines, page = 1) {
+        const container = document.getElementById("medicineContainer");
+        const noResults = document.getElementById("noResults");
+        const totalMedicines = medicinesToShow.length;
+        const totalPages = Math.ceil(totalMedicines / ITEMS_PER_PAGE);
+
+        // Validasi halaman
+        currentPage = Math.max(1, Math.min(page, totalPages));
+        currentMedicines = medicinesToShow;
+
+        container.innerHTML = "";
+
+        if (totalMedicines === 0) {
+          noResults.classList.remove("d-none");
+          updateStats(0, 0, 0, 0);
+          updatePagination(0, 0);
+          return;
+        }
+
+        noResults.classList.add("d-none");
+
+        // Hitung indeks mulai dan akhir
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, totalMedicines);
+        const medicinesToDisplay = medicinesToShow.slice(startIndex, endIndex);
+
+        medicinesToDisplay.forEach((medicine) => {
+          const medicineCard = `
+            <div class="col-lg-6 col-xl-4" data-category="${medicine.category}" data-type="${medicine.type}">
+              <div class="medicine-card fade-in">
+                <div class="medicine-header d-flex justify-content-between align-items-start">
+                  <div class="medicine-name">
+                    <div class="medicine-icon">
+                      <i class="fas fa-capsules"></i>
+                    </div>
+                    <div>
+                      <div class="medicine-title">${medicine.name}</div>
+                      <div class="medicine-generic">${medicine.genericName}</div>
+                    </div>
+                  </div>
+                  <span class="medicine-type">${medicine.type === "resep" ? "Resep" : medicine.type === "bebas" ? "Bebas" : "Terbatas"}</span>
+                </div>
+                <div class="medicine-content">
+                  <div class="medicine-section">
+                    <div class="section-title">
+                      <i class="fas fa-info-circle section-icon"></i>
+                      Informasi Umum
+                    </div>
+                    <p class="medicine-info">
+                      <strong>Golongan:</strong> ${medicine.class}<br>
+                      <strong>Bentuk Sediaan:</strong> ${medicine.forms}
+                    </p>
+                    <span class="category-tag">${medicine.category}</span>
+                  </div>
+
+                  <div class="medicine-section">
+                    <div class="section-title">
+                      <i class="fas fa-bullseye section-icon"></i>
+                      Indikasi
+                    </div>
+                    <ul class="info-list">
+                      ${medicine.indications.map((indication) => `<li>${indication}</li>`).join("")}
+                    </ul>
+                  </div>
+
+                  <div class="medicine-section">
+                    <div class="section-title">
+                      <i class="fas fa-syringe section-icon"></i>
+                      Dosis
+                    </div>
+                    <p class="medicine-info">
+                      <strong>Dewasa:</strong> ${medicine.dosage.adult}<br>
+                      <strong>Anak:</strong> ${medicine.dosage.child}<br>
+                      <strong>Lansia:</strong> ${medicine.dosage.elderly}
+                    </p>
+                  </div>
+
+                  <div class="medicine-section">
+                    <div class="section-title">
+                      <i class="fas fa-exclamation-triangle section-icon"></i>
+                      Keamanan
+                    </div>
+                    <p class="medicine-info">
+                      <strong>Kehamilan:</strong> ${medicine.pregnancy}<br>
+                      <strong>Menyusui:</strong> ${medicine.breastfeeding}
+                    </p>
+                  </div>
+                  
+                  <div class="medicine-section">
+                    <div class="section-title">
+                      <i class="fas fa-cogs section-icon"></i>
+                      Mekanisme Kerja
+                    </div>
+                    <p class="medicine-info">${medicine.mechanism}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          container.innerHTML += medicineCard;
+        });
+
+        updateStats(
+          totalMedicines,
+          medicinesToShow.filter((m) => m.type === "resep").length,
+          medicinesToShow.filter((m) => m.type === "bebas").length,
+          [...new Set(medicinesToShow.map((m) => m.category))].length
+        );
+
+        updatePagination(totalMedicines, totalPages);
+
+        // Trigger fade-in animation
+        setTimeout(() => {
+          const fadeElements = document.querySelectorAll(".fade-in");
+          fadeElements.forEach((element) => {
+            element.classList.add("visible");
+          });
+        }, 100);
+      }
+
+      // Fungsi untuk memperbarui pagination
+      function updatePagination(totalMedicines, totalPages) {
+        const pagination = document.getElementById("pagination");
+        const paginationInfo = document.getElementById("paginationInfo");
+
+        // Update info pagination
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+        const endIndex = Math.min(currentPage * ITEMS_PER_PAGE, totalMedicines);
+        paginationInfo.textContent = `Menampilkan ${startIndex}-${endIndex} dari ${totalMedicines} obat`;
+
+        // Generate pagination buttons
+        let paginationHTML = '';
+
+        // Previous button
+        if (currentPage > 1) {
+          paginationHTML += `
+            <li class="page-item">
+              <a class="page-link" href="#" data-page="${currentPage - 1}">
+                <i class="fas fa-chevron-left"></i>
+              </a>
+            </li>
+          `;
+        } else {
+          paginationHTML += `
+            <li class="page-item disabled">
+              <span class="page-link">
+                <i class="fas fa-chevron-left"></i>
+              </span>
+            </li>
+          `;
+        }
+
+        // Page numbers
+        const maxVisiblePages = 5;
+        let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+        let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+        // Adjust if we're at the end
+        if (endPage - startPage + 1 < maxVisiblePages) {
+          startPage = Math.max(1, endPage - maxVisiblePages + 1);
+        }
+
+        // First page
+        if (startPage > 1) {
+          paginationHTML += `
+            <li class="page-item">
+              <a class="page-link" href="#" data-page="1">1</a>
+            </li>
+            ${startPage > 2 ? '<li class="page-item disabled"><span class="page-link">...</span></li>' : ''}
+          `;
+        }
+
+        // Page numbers
+        for (let i = startPage; i <= endPage; i++) {
+          if (i === currentPage) {
+            paginationHTML += `
+              <li class="page-item active">
+                <span class="page-link">${i}</span>
+              </li>
+            `;
+          } else {
+            paginationHTML += `
+              <li class="page-item">
+                <a class="page-link" href="#" data-page="${i}">${i}</a>
+              </li>
+            `;
+          }
+        }
+
+        // Last page
+        if (endPage < totalPages) {
+          paginationHTML += `
+            ${endPage < totalPages - 1 ? '<li class="page-item disabled"><span class="page-link">...</span></li>' : ''}
+            <li class="page-item">
+              <a class="page-link" href="#" data-page="${totalPages}">${totalPages}</a>
+            </li>
+          `;
+        }
+
+        // Next button
+        if (currentPage < totalPages) {
+          paginationHTML += `
+            <li class="page-item">
+              <a class="page-link" href="#" data-page="${currentPage + 1}">
+                <i class="fas fa-chevron-right"></i>
+              </a>
+            </li>
+          `;
+        } else {
+          paginationHTML += `
+            <li class="page-item disabled">
+              <span class="page-link">
+                <i class="fas fa-chevron-right"></i>
+              </span>
+            </li>
+          `;
+        }
+
+        pagination.innerHTML = paginationHTML;
+
+        // Add event listeners to pagination buttons
+        document.querySelectorAll('.page-link[data-page]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = parseInt(e.target.getAttribute('data-page'));
+            displayMedicines(currentMedicines, page);
+            // Scroll to top of medicine grid
+            document.querySelector('.medicine-grid-section').scrollIntoView({ 
+              behavior: 'smooth',
+              block: 'start'
+            });
+          });
+        });
+      }
+
+      // Fungsi untuk memperbarui statistik
+      function updateStats(total, prescription, otc, categories) {
+        document.getElementById("totalMedicines").textContent = total;
+        document.getElementById("prescriptionMeds").textContent = prescription;
+        document.getElementById("otcMeds").textContent = otc;
+        document.getElementById("categoriesCount").textContent = categories;
+      }
+
+      // Fungsi untuk memfilter obat
+      function filterMedicines() {
+        const searchTerm = document.getElementById("searchMedicine").value.toLowerCase();
+        const category = document.getElementById("categoryMedicine").value;
+        const type = document.getElementById("typeFilter").value;
+
+        const filteredMedicines = allMedicines.filter((medicine) => {
+          const matchesSearch =
+            medicine.name.toLowerCase().includes(searchTerm) ||
+            medicine.genericName.toLowerCase().includes(searchTerm) ||
+            medicine.indications.some((ind) => ind.toLowerCase().includes(searchTerm)) ||
+            medicine.class.toLowerCase().includes(searchTerm);
+
+          const matchesCategory = category === "all" || medicine.category === category;
+          const matchesType = type === "all" || medicine.type === type;
+
+          return matchesSearch && matchesCategory && matchesType;
+        });
+
+        displayMedicines(filteredMedicines, 1);
+      }
+
+      // Fungsi untuk mereset filter
+      function resetFilters() {
+        document.getElementById("searchMedicine").value = "";
+        document.getElementById("categoryMedicine").value = "all";
+        document.getElementById("typeFilter").value = "all";
+        displayMedicines(allMedicines, 1);
+      }
+
+      // Event listeners
+      document.addEventListener("DOMContentLoaded", function () {
+        displayMedicines(allMedicines, 1);
+
+        document.getElementById("searchMedicine").addEventListener("input", filterMedicines);
+        document.getElementById("categoryMedicine").addEventListener("change", filterMedicines);
+        document.getElementById("typeFilter").addEventListener("change", filterMedicines);
+        document.getElementById("resetFilters").addEventListener("click", resetFilters);
+
+        // Navbar scroll effect
+        window.addEventListener("scroll", function () {
+          const navbar = document.querySelector(".navbar");
+          if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+          } else {
+            navbar.classList.remove("scrolled");
+          }
+        });
+
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll(".fade-in");
+
+        const fadeInOnScroll = function () {
+          fadeElements.forEach((element) => {
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+
+            if (elementTop < window.innerHeight - elementVisible) {
+              element.classList.add("visible");
+            }
+          });
+        };
+
+        window.addEventListener("scroll", fadeInOnScroll);
+        // Initial check
+        fadeInOnScroll();
+      });
+    </script>
+  </body>
+</html>

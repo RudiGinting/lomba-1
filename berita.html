@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berita Kesehatan - SehatKu</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* === STYLE GLOBAL (Sesuai Design System) === */
+      :root {
+        --primary-color: #4a90e2;
+        --secondary-color: #7ed321;
+        --accent-color: #50e3c2;
+        --neutral-light: #f8f9fa;
+        --neutral-medium: #e9ecef;
+        --neutral-dark: #343a40;
+        --text-primary: #212529;
+        --text-secondary: #6c757d;
+        --white: #ffffff;
+        --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+        --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        color: var(--text-primary);
+        line-height: 1.6;
+        background-color: var(--neutral-light);
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        font-family: "Playfair Display", serif;
+        font-weight: 600;
+      }
+
+      /* === NAVBAR === */
+      .navbar {
+        padding: 1.5rem 0;
+        transition: all 0.3s ease;
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+      }
+
+      .navbar.scrolled {
+        padding: 1rem 0;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .navbar-brand {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary-color) !important;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        margin: 0 0.5rem;
+        position: relative;
+        color: var(--text-primary) !important;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--primary-color);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+      
+      .nav-link.active {
+        color: var(--primary-color) !important;
+      }
+
+      /* === HEADER SECTION (Biru Muda Estetik) === */
+      .page-header {
+        padding-top: 160px;
+        padding-bottom: 80px;
+        /* Gradasi Biru Muda yang Lembut */
+        background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+        text-align: center;
+        margin-bottom: 3rem;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        box-shadow: 0 10px 30px -10px rgba(74, 144, 226, 0.1);
+      }
+
+      .page-header h1 {
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        font-size: 3rem;
+      }
+      
+      .page-header p {
+        color: #5a6a7e;
+        font-size: 1.15rem;
+      }
+
+      /* === FILTER BAR === */
+      .filter-bar {
+        background: transparent;
+        margin-top: -60px; /* Pull up to overlap header slightly */
+        position: relative;
+        z-index: 10;
+        margin-bottom: 3rem;
+      }
+
+      .custom-input, .custom-select {
+        border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        padding: 15px 25px;
+        box-shadow: 0 10px 25px rgba(74, 144, 226, 0.15);
+        transition: all 0.3s ease;
+        background: white;
+      }
+
+      .custom-input:focus, .custom-select:focus {
+        box-shadow: 0 15px 35px rgba(74, 144, 226, 0.2);
+        border-color: var(--primary-color);
+        outline: none;
+        transform: translateY(-2px);
+      }
+
+      /* === NEWS CARDS === */
+      .news-card {
+        background-color: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        border: none;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .news-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-medium);
+      }
+
+      /* Featured Card Specifics */
+      .news-card.featured {
+        border: 1px solid var(--primary-color);
+        background: #f8fbff; /* Very subtle blue tint */
+      }
+
+      .news-image {
+        position: relative;
+        height: 220px;
+        background: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      
+      /* Image placeholder text styling */
+      .placeholder-image {
+        font-size: 3rem;
+      }
+
+      .news-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--primary-color);
+        padding: 0.35rem 1rem;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        z-index: 2;
+      }
+
+      .news-content {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .news-category {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .news-card h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+        color: #2c3e50;
+      }
+
+      .news-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+        color: #2c3e50;
+      }
+
+      .news-excerpt {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .news-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        color: #95a5a6;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(0,0,0,0.05);
+        margin-bottom: 1rem;
+      }
+
+      /* === BUTTONS === */
+      .btn {
+        border-radius: 50px;
+        padding: 0.6rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+      }
+
+      .btn-primary:hover {
+        background-color: #3a7bc8;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+      }
+
+      .btn-secondary {
+        background-color: white;
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* === FOOTER === */
+      footer {
+        background-color: var(--neutral-dark);
+        color: var(--white);
+        padding: 4rem 0 2rem;
+        margin-top: 5rem;
+      }
+
+      .footer-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 1rem;
+      }
+
+      .footer-description {
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 2rem;
+      }
+
+      .footer-heading {
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+      }
+
+      .footer-heading::after {
+        content: "";
+        position: absolute;
+        width: 40px;
+        height: 2px;
+        background-color: var(--primary-color);
+        bottom: -8px;
+        left: 0;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--white);
+      }
+
+      .footer-contact p {
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-contact i {
+        margin-right: 10px;
+        color: var(--primary-color);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 2rem;
+        margin-top: 3rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* Animations */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="fas fa-heartbeat me-2"></i>SehatKu
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="berita.html">Berita</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="edukasi.html">Edukasi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="gangguan.html">Bank Penyakit</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="bankobat.html">Bank Obat</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tespsikologi.html">Tes Psikologi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="calculator.html">Kalkulator</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page-header">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center">
+            <h1 class="fw-bold">Berita Kesehatan Terkini</h1>
+            <p class="text-muted">Update terbaru seputar dunia kesehatan, medis, dan gaya hidup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="row g-3 justify-content-center">
+            <div class="col-md-7">
+              <input
+                type="text"
+                id="searchNews"
+                placeholder="Cari berita (contoh: Vaksin, Diet)..."
+                class="form-control custom-input"
+              />
+            </div>
+            <div class="col-md-3">
+              <select id="categoryFilter" class="form-select custom-select">
+                <option value="all">Semua Kategori</option>
+                <option value="vaksin">Vaksinasi</option>
+                <option value="penyakit">Penyakit</option>
+                <option value="penelitian">Penelitian</option>
+                <option value="tips">Tips Kesehatan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card featured mb-5 fade-in" data-category="vaksin">
+            <div class="row g-0 align-items-center">
+              <div class="col-md-5">
+                <div class="news-image h-100" style="min-height: 300px;">
+                  <span class="news-badge">Terbaru</span>
+                  <div class="placeholder-image">🏥</div>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="news-content p-4 p-lg-5">
+                  <span class="news-category">Vaksinasi</span>
+                  <h2>
+                    Program Vaksinasi Booster COVID-19 Diperluas
+                  </h2>
+                  <p class="news-excerpt">
+                    Pemerintah mengumumkan perluasan program vaksinasi booster untuk meningkatkan kekebalan masyarakat terhadap varian baru virus COVID-19. Program ini mencakup semua provinsi dengan prioritas untuk lansia.
+                  </p>
+                  <div class="news-meta">
+                    <span class="news-date"><i class="bi bi-calendar3 me-2"></i>10 November 2025</span>
+                    <span class="news-author"><i class="bi bi-person me-2"></i>dr. Sarah Wijaya</span>
+                  </div>
+                  <div class="mt-3">
+                    <a href="detail-berita/berita1.html" class="btn btn-primary">
+                      Baca Selengkapnya
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4 fade-in" data-category="penelitian">
+              <article class="news-card">
+                <div class="news-image">
+                  <div class="placeholder-image">🔬</div>
+                </div>
+                <div class="news-content">
+                  <span class="news-category">Penelitian</span>
+                  <h3>
+                    Manfaat Probiotik untuk Kesehatan Pencernaan
+                  </h3>
+                  <p class="news-excerpt">
+                    Studi menunjukkan konsumsi probiotik secara teratur dapat meningkatkan kesehatan mikrobiota usus hingga 40%.
+                  </p>
+                  <div class="news-meta">
+                    <span><i class="bi bi-calendar3 me-1"></i> 9 Nov</span>
+                    <span><i class="bi bi-person me-1"></i> Tim Riset</span>
+                  </div>
+                  <a href="detail-berita/berita2.html" class="btn btn-secondary w-100 mt-auto">
+                    Baca Selengkapnya
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-in" data-category="tips">
+              <article class="news-card">
+                <div class="news-image">
+                  <div class="placeholder-image">💪</div>
+                </div>
+                <div class="news-content">
+                  <span class="news-category">Tips Kesehatan</span>
+                  <h3>7 Cara Meningkatkan Daya Tahan Tubuh</h3>
+                  <p class="news-excerpt">
+                    Dokter merekomendasikan konsumsi vitamin C, istirahat cukup, dan olahraga teratur untuk menjaga imunitas.
+                  </p>
+                  <div class="news-meta">
+                    <span><i class="bi bi-calendar3 me-1"></i> 8 Nov</span>
+                    <span><i class="bi bi-person me-1"></i> dr. Andi</span>
+                  </div>
+                  <a href="detail-berita/berita3.html" class="btn btn-secondary w-100 mt-auto">
+                    Baca Selengkapnya
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-in" data-category="penyakit">
+              <article class="news-card">
+                <div class="news-image">
+                  <span class="news-badge bg-warning text-dark">Penting</span>
+                  <div class="placeholder-image">⚠️</div>
+                </div>
+                <div class="news-content">
+                  <span class="news-category text-warning">Penyakit</span>
+                  <h3>Waspada Kasus DBD di Musim Hujan</h3>
+                  <p class="news-excerpt">
+                    Dinas kesehatan mencatat peningkatan kasus demam berdarah. Masyarakat diminta waspada.
+                  </p>
+                  <div class="news-meta">
+                    <span><i class="bi bi-calendar3 me-1"></i> 7 Nov</span>
+                    <span><i class="bi bi-person me-1"></i> Dinkes</span>
+                  </div>
+                  <a href="detail-berita/berita4.html" class="btn btn-secondary w-100 mt-auto">
+                    Baca Selengkapnya
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-in" data-category="penelitian">
+              <article class="news-card">
+                <div class="news-image">
+                  <div class="placeholder-image">🧠</div>
+                </div>
+                <div class="news-content">
+                  <span class="news-category">Penelitian</span>
+                  <h3>
+                    Terapi Baru untuk Penyakit Alzheimer
+                  </h3>
+                  <p class="news-excerpt">
+                    Peneliti mengembangkan terapi baru yang dapat memperlambat perkembangan penyakit Alzheimer hingga 60%.
+                  </p>
+                  <div class="news-meta">
+                    <span><i class="bi bi-calendar3 me-1"></i> 6 Nov</span>
+                    <span><i class="bi bi-person me-1"></i> Tim Neuro</span>
+                  </div>
+                  <a href="detail-berita/berita5.html" class="btn btn-secondary w-100 mt-auto">
+                    Baca Selengkapnya
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-in" data-category="tips">
+              <article class="news-card">
+                <div class="news-image">
+                  <div class="placeholder-image">🥗</div>
+                </div>
+                <div class="news-content">
+                  <span class="news-category">Tips Kesehatan</span>
+                  <h3>
+                    Diet Mediterania & Kesehatan Jantung
+                  </h3>
+                  <p class="news-excerpt">
+                    Studi membuktikan diet Mediterania dapat menurunkan risiko penyakit jantung dengan konsumsi minyak zaitun.
+                  </p>
+                  <div class="news-meta">
+                    <span><i class="bi bi-calendar3 me-1"></i> 5 Nov</span>
+                    <span><i class="bi bi-person me-1"></i> Ahli Gizi</span>
+                  </div>
+                  <a href="detail-berita/berita6.html" class="btn btn-secondary w-100 mt-auto">
+                    Baca Selengkapnya
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-in" data-category="vaksin">
+              <article class="news-card">
+                <div class="news-image">
+                  <div class="placeholder-image">💉</div>
+                </div>
+                <div class="news-content">
+                  <span class="news-category">Vaksinasi</span>
+                  <h3>
+                    Vaksin Influenza Musiman Tersedia
+                  </h3>
+                  <p class="news-excerpt">
+                    Pemerintah menyediakan vaksin influenza musiman gratis untuk kelompok rentan di puskesmas seluruh Indonesia.
+                  </p>
+                  <div class="news-meta">
+                    <span><i class="bi bi-calendar3 me-1"></i> 4 Nov</span>
+                    <span><i class="bi bi-person me-1"></i> Kemenkes</span>
+                  </div>
+                  <a href="detail-berita/berita7.html" class="btn btn-secondary w-100 mt-auto">
+                    Baca Selengkapnya
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+        
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <div class="footer-logo">SehatKu</div>
+            <p class="footer-description">
+              Platform kesehatan terpadu untuk masyarakat Indonesia yang ingin
+              hidup lebih sehat dan bahagia.
+            </p>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <h5 class="footer-heading">Link Cepat</h5>
+            <ul class="footer-links">
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="berita.html">Berita</a></li>
+              <li><a href="edukasi.html">Edukasi</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <h5 class="footer-heading">Kontak</h5>
+            <div class="footer-contact">
+              <p><i class="fas fa-envelope"></i> info@sehatku.com</p>
+              <p><i class="fas fa-phone"></i> +62 123 4567 890</p>
+              <p><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 SehatKu. Zero to Hero.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      // Fade in animation on scroll
+      const fadeElements = document.querySelectorAll(".fade-in");
+
+      const fadeInOnScroll = function () {
+        fadeElements.forEach((element) => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementVisible = 150;
+
+          if (elementTop < window.innerHeight - elementVisible) {
+            element.classList.add("visible");
+          }
+        });
+      };
+
+      window.addEventListener("scroll", fadeInOnScroll);
+      // Initial check
+      fadeInOnScroll();
+
+      // Search & Filter Functionality
+      const searchInput = document.getElementById("searchNews");
+      const categorySelect = document.getElementById("categoryFilter");
+
+      function filterNews() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const category = categorySelect.value;
+        const newsCards = document.querySelectorAll(".news-card");
+        
+        // Handle Featured Card visibility separately if needed, 
+        // or treat it as a regular card if it has data attributes
+        
+        newsCards.forEach((card) => {
+          // If it's a featured card wrapper, we might need to look deeper or 
+          // apply the class 'news-card' to the article tag correctly (which I did in HTML)
+          
+          const title = card.querySelector("h2, h3").textContent.toLowerCase();
+          const excerpt = card.querySelector(".news-excerpt").textContent.toLowerCase();
+          const cardCategory = card.getAttribute("data-category");
+          
+          // Check if card matches search
+          const matchesSearch = title.includes(searchTerm) || excerpt.includes(searchTerm);
+          
+          // Check if card matches category
+          const matchesCategory = category === "all" || cardCategory === category;
+
+          if (matchesSearch && matchesCategory) {
+            // Show
+            if(card.classList.contains('featured')) {
+                card.style.display = "block"; // or flex depending on layout, block usually safe
+            } else {
+                card.parentElement.style.display = "block"; // Show the column col-md-6 wrapper
+            }
+          } else {
+            // Hide
+            if(card.classList.contains('featured')) {
+                card.style.display = "none";
+            } else {
+                card.parentElement.style.display = "none"; // Hide the column col-md-6 wrapper
+            }
+          }
+        });
+      }
+
+      searchInput.addEventListener("input", filterNews);
+      categorySelect.addEventListener("change", filterNews);
+      
+    </script>
+  </body>
+</html>

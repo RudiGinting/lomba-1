@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waspada DBD - SehatKu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Theme Merah */
+        :root { --primary: #d32f2f; --bg: #f8f9fa; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg); line-height: 1.8; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; color: #b71c1c; }
+        .navbar { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #eee; }
+        .article-header { background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); padding: 120px 0 150px; text-align: center; margin-bottom: -100px; }
+        .article-card { background: white; border-radius: 20px; padding: 3rem; box-shadow: 0 20px 40px rgba(0,0,0,0.05); margin-bottom: 4rem; }
+        .article-img { width: 100%; height: 450px; object-fit: cover; border-radius: 15px; margin-bottom: 2rem; }
+        .btn-back { background: white; color: var(--primary); border: 1px solid var(--primary); border-radius: 50px; padding: 0.5rem 1.5rem; margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: 0.3s; }
+        .btn-back:hover { background: var(--primary); color: white; }
+        .warning-box { background: #ffebee; border: 1px solid #ef9a9a; color: #c62828; padding: 1.5rem; border-radius: 10px; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger" href="../index.html"><i class="fas fa-heartbeat me-2"></i>SehatKu</a>
+        </div>
+    </nav>
+
+    <section class="article-header">
+        <div class="container">
+            <span class="badge bg-danger rounded-pill mb-3 px-3 py-2">Penyakit</span>
+            <h1 class="display-4 mb-3">Waspada Peningkatan Kasus DBD</h1>
+            <div class="text-muted">
+                <span><i class="far fa-calendar me-2"></i>7 November 2025</span> &bull; 
+                <span><i class="far fa-user me-2"></i>Dinas Kesehatan</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="article-card">
+                    <a href="../berita.html" class="btn-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+                    
+                    <img src="https://images.unsplash.com/photo-1551884170-09fb7049a26c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Nyamuk DBD" class="article-img">
+
+                    <h2>Status Siaga di Musim Hujan</h2>
+                    <p class="lead">Dinas Kesehatan mencatat lonjakan kasus Demam Berdarah Dengue (DBD) hingga 35% di beberapa provinsi, terutama di Jawa dan Bali. Curah hujan yang tinggi menciptakan banyak genangan air yang menjadi tempat berkembang biak nyamuk <em>Aedes aegypti</em>.</p>
+
+                    <p>Masyarakat diminta untuk tidak lengah. Nyamuk DBD aktif menggigit pada pagi (08.00-10.00) dan sore hari (15.00-17.00). Gigitan nyamuk betina ini dapat menularkan virus dengue yang berpotensi fatal jika terlambat ditangani.</p>
+
+                    <h3>Kenali Siklus "Pelana Kuda"</h3>
+                    <p>Banyak pasien tertipu dengan fase demam DBD:</p>
+                    <ol>
+                        <li><strong>Fase Demam (Hari 1-3):</strong> Demam tinggi mendadak, sakit kepala hebat, nyeri belakang mata.</li>
+                        <li><strong>Fase Kritis (Hari 4-5):</strong> Demam turun seolah sembuh, padahal ini fase paling berbahaya di mana risiko kebocoran plasma terjadi.</li>
+                        <li><strong>Fase Pemulihan (Hari 6-7):</strong> Trombosit mulai naik kembali.</li>
+                    </ol>
+
+                    <div class="warning-box">
+                        <strong><i class="fas fa-exclamation-triangle me-2"></i>Tanda Bahaya (Warning Signs):</strong>
+                        Segera ke IGD jika muncul muntah terus-menerus, nyeri perut hebat, gusi berdarah, tangan kaki dingin, atau pasien tampak gelisah/lemas luar biasa.
+                    </div>
+
+                    <h3>Gerakan 3M Plus</h3>
+                    <p>Pencegahan terbaik adalah memutus mata rantai nyamuk dengan Menguras bak mandi, Menutup tempat penampungan air, dan Mendaur ulang barang bekas. Plus: gunakan lotion anti nyamuk, pasang kawat kasa, dan pelihara ikan pemakan jentik.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
